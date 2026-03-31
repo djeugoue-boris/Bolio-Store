@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BOLIO STORE — Douala · Yaoundé · Tout le Cameroun</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080808;--bg2:#111;--white:#f9f7f2;--accent:#FF6B00;--accent2:#FFD700;--green:#00C851;--gray:#666;--light:#161616;--border:rgba(255,255,255,0.07)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 40px;position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(8,8,8,0.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:5px;color:var(--white);text-decoration:none;line-height:1}
+.logo span{color:var(--accent)}
+.logo sub{font-size:0.5rem;letter-spacing:2px;color:var(--gray);display:block;margin-top:-4px;font-family:'Inter',sans-serif;text-transform:uppercase}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;cursor:pointer;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s}
+.nav-links a:hover{color:var(--accent)}.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-flag{font-size:1.2rem;margin-right:4px}
+.icon-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.1);border-radius:50%;cursor:pointer;font-size:15px;transition:all 0.3s;position:relative}
+.icon-btn:hover{border-color:var(--accent);background:rgba(255,107,0,0.12)}
+.cbadge{position:absolute;top:-5px;right:-5px;background:var(--accent);color:white;font-size:9px;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* SEARCH OVERLAY */
+.search-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:100px;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.search-overlay.open{opacity:1;pointer-events:all}
+.search-box{width:min(700px,90vw);position:relative;margin-bottom:20px}
+.search-input{width:100%;background:transparent;border:none;border-bottom:2px solid var(--accent);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:3px;padding:16px 56px 16px 0;outline:none;caret-color:var(--accent)}
+.search-input::placeholder{color:rgba(255,255,255,0.2)}
+.search-close-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--gray);font-size:1.8rem;cursor:pointer;transition:color 0.2s}
+.search-close-btn:hover{color:var(--accent)}
+.search-hint{color:var(--gray);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;width:min(700px,90vw)}
+.search-tags{display:flex;gap:8px;flex-wrap:wrap;width:min(700px,90vw);margin-bottom:20px}
+.search-tag{padding:6px 14px;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:0.7rem;letter-spacing:1px;border-radius:50px;cursor:pointer;transition:all 0.2s}
+.search-tag:hover{border-color:var(--accent);color:var(--accent)}
+.search-results{width:min(700px,90vw);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-height:55vh;overflow-y:auto;padding-right:4px}
+.src-card{background:var(--light);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform 0.3s;border:1px solid var(--border)}
+.src-card:hover{transform:translateY(-4px);border-color:rgba(255,107,0,0.3)}
+.src-card img{width:100%;height:110px;object-fit:cover;object-position:top}
+.src-body{padding:10px}
+.src-name{font-size:0.75rem;font-weight:500;margin-bottom:4px;line-height:1.3}
+.src-price{font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:var(--accent)}
+.search-empty{text-align:center;padding:40px;color:var(--gray);font-size:0.88rem;grid-column:1/-1}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px}
+.hero-canvas{position:absolute;inset:0;overflow:hidden}
+.geo-bg{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,107,0,0.04) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,107,0,0.04) 60px);animation:gridPulse 8s ease-in-out infinite}
+@keyframes gridPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.22;animation:orbFloat 10s ease-in-out infinite}
+.orb1{width:500px;height:500px;background:var(--accent);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:#9B59B6;bottom:-80px;left:-80px;animation-delay:3s}
+.orb3{width:300px;height:300px;background:var(--accent2);top:50%;left:45%;animation-delay:6s}
+@keyframes orbFloat{0%,100%{transform:scale(1) translate(0,0)}33%{transform:scale(1.1) translate(20px,-20px)}66%{transform:scale(0.95) translate(-15px,15px)}}
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--accent);opacity:0;animation:particleRise 6s ease-in-out infinite}
+@keyframes particleRise{0%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:0.8}80%{opacity:0.3}100%{opacity:0;transform:translateY(-300px) scale(0.5)}}
+.flag-deco{position:absolute;font-size:2rem;opacity:0.12;animation:flagDrift 12s ease-in-out infinite}
+@keyframes flagDrift{0%,100%{transform:translate(0,0) rotate(-5deg)}33%{transform:translate(10px,-15px) rotate(5deg)}66%{transform:translate(-8px,10px) rotate(-3deg)}}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:0 40px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,107,0,0.4);background:rgba(255,107,0,0.08);color:var(--accent);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:50px;margin-bottom:28px;animation:badgePulse 3s infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,0.3)}50%{box-shadow:0 0 0 10px rgba(255,107,0,0)}}
+.hero-badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink2 1s infinite}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:0}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,11vw,9rem);line-height:0.88;letter-spacing:3px;margin-bottom:24px}
+.hero-title .line1{display:block;color:var(--white);animation:slideInLeft 0.8s ease both}
+.hero-title .line2{display:block;color:var(--accent);animation:slideInRight 0.8s ease 0.15s both}
+.hero-title .line3{display:block;color:rgba(255,255,255,0.3);font-size:0.45em;letter-spacing:8px;animation:slideInLeft 0.8s ease 0.3s both}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,0.6);margin-bottom:32px;letter-spacing:1px;animation:fadeUp 0.8s ease 0.5s both}
+.hero-cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;animation:fadeUp 0.8s ease 0.6s both}
+.hero-cat-pill{padding:8px 18px;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;border-radius:50px;cursor:pointer;transition:all 0.3s}
+.hero-cat-pill:hover,.hero-cat-pill.active{background:var(--accent);border-color:var(--accent);color:white}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s ease 0.7s both}
+.btn-fire{background:var(--accent);color:white;border:none;padding:16px 36px;font-family:'Inter',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:transform 0.2s;position:relative;overflow:hidden}
+.btn-fire::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,0.2);transition:left 0.4s}
+.btn-fire:hover::before{left:100%}.btn-fire:hover{transform:translateY(-3px)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2);padding:16px 36px;font-family:'Inter',sans-serif;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:2px}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:48px;z-index:2;animation:fadeUp 0.8s ease 1s both}
+.hstat{text-align:center}
+.hstat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--accent)}
+.hstat-label{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.scroll-indicator{position:absolute;bottom:16px;right:40px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gray);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s infinite}
+@keyframes scrollPulse{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* TICKER */
+.ticker-wrap{background:var(--accent);overflow:hidden;white-space:nowrap;padding:10px 0}
+.ticker{display:inline-block;animation:ticker 22s linear infinite}
+.ticker span{font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:0 32px;color:white}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section{padding:70px 40px}
+.sec-label{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:2px;margin-bottom:6px}
+.sec-sub{font-size:0.82rem;color:var(--gray);margin-bottom:36px}
+
+/* CAT CHIPS */
+.cats-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;margin-bottom:28px}
+.cats-scroll::-webkit-scrollbar{display:none}
+.cat-chip{flex-shrink:0;padding:10px 22px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:50px;white-space:nowrap}
+.cat-chip.on,.cat-chip:hover{background:var(--accent);border-color:var(--accent);color:white}
+
+/* PRODUITS */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.prod-card{background:var(--light);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform 0.4s ease,box-shadow 0.4s;position:relative}
+.prod-card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(255,107,0,0.15)}
+.prod-img-wrap{height:260px;overflow:hidden;position:relative;background:#1a1a1a}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s ease}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.08)}
+.prod-badge{position:absolute;top:12px;left:12px;padding:4px 12px;font-size:0.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:3px}
+.badge-n{background:var(--accent2);color:#000}
+.badge-s{background:var(--accent);color:#fff}
+.badge-h{background:#9B59B6;color:#fff}
+.prod-wish{position:absolute;top:12px;right:12px;width:34px;height:34px;background:rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;opacity:0;transform:scale(0.8);transition:all 0.3s}
+.prod-card:hover .prod-wish{opacity:1;transform:scale(1)}
+.prod-wish.loved{opacity:1;background:rgba(255,60,0,0.2);border-color:var(--accent);color:var(--accent)}
+.prod-body{padding:14px 16px 16px}
+.prod-cat-tag{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.prod-name{font-size:0.88rem;font-weight:500;margin-bottom:4px;line-height:1.3}
+.prod-brand{font-size:0.7rem;color:var(--gray);margin-bottom:12px}
+.prod-foot{display:flex;justify-content:space-between;align-items:center}
+.prod-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white)}
+.prod-old{font-size:0.75rem;color:var(--gray);text-decoration:line-through;margin-left:6px}
+.add-btn{padding:7px 14px;background:transparent;border:1px solid rgba(255,107,0,0.35);color:var(--accent);font-size:0.68rem;letter-spacing:1px;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif;border-radius:3px;white-space:nowrap}
+.add-btn:hover{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* PROMO BAND */
+.promo-band{margin:0 40px 70px;padding:50px 60px;background:linear-gradient(135deg,#1a0800,#2d1000,#1a0800);border:1px solid rgba(255,107,0,0.2);border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;position:relative;overflow:hidden}
+.promo-band::before{content:'PROMO';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:9rem;color:rgba(255,107,0,0.06);letter-spacing:5px;pointer-events:none}
+.promo-band h2{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:2px;color:white;margin-bottom:6px}
+.promo-band p{font-size:0.88rem;color:rgba(255,255,255,0.6)}
+
+/* AVIS CLIENTS */
+.reviews-section{padding:70px 40px;background:var(--bg2);border-top:1px solid var(--border)}
+.rating-avg{display:flex;align-items:flex-start;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.rating-big{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--accent);line-height:1}
+.rating-info{flex:1;min-width:220px}
+.rating-stars-big{color:#FFD700;font-size:20px;letter-spacing:3px;margin-bottom:6px}
+.rating-count-txt{font-size:0.78rem;color:var(--gray);margin-bottom:14px}
+.rating-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rating-bar-label{font-size:0.7rem;color:var(--gray);width:14px;text-align:right}
+.rating-bar-track{flex:1;height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden}
+.rating-bar-fill{height:100%;background:var(--accent);border-radius:3px}
+.rating-bar-count{font-size:0.68rem;color:var(--gray);width:24px}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:36px}
+.review-card{background:var(--light);border:1px solid var(--border);border-radius:8px;padding:22px;transition:border-color 0.3s}
+.review-card:hover{border-color:rgba(255,107,0,0.25)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.review-author{font-size:0.85rem;font-weight:600;margin-bottom:2px}
+.review-location{font-size:0.68rem;color:var(--gray)}
+.review-stars{color:#FFD700;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:0.8rem;color:rgba(255,255,255,0.62);line-height:1.7;font-style:italic}
+.review-product{font-size:0.65rem;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:10px}
+.review-date{font-size:0.62rem;color:var(--gray);margin-top:3px}
+.add-review-wrap{text-align:center;margin-top:10px}
+.add-review-btn{background:transparent;border:1px solid rgba(255,107,0,0.4);color:var(--accent);padding:12px 28px;font-family:'Inter',sans-serif;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s}
+.add-review-btn:hover{background:var(--accent);color:white}
+
+/* RÉSEAUX SOCIAUX */
+.social-section{padding:60px 40px;border-top:1px solid var(--border);text-align:center}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:28px 0}
+.insta-tile{aspect-ratio:1;overflow:hidden;position:relative;cursor:pointer;border-radius:4px}
+.insta-tile img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.insta-tile:hover img{transform:scale(1.1)}
+.insta-tile-overlay{position:absolute;inset:0;background:rgba(255,107,0,0.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;font-size:1.5rem}
+.insta-tile:hover .insta-tile-overlay{opacity:1}
+.social-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.social-btn{display:flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid rgba(255,255,255,0.12);border-radius:50px;color:var(--white);text-decoration:none;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.social-btn:hover{border-color:var(--accent);background:rgba(255,107,0,0.08);color:var(--accent)}
+
+/* CART SIDEBAR */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:600;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:420px;background:var(--bg2);border-left:1px solid var(--border);z-index:700;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column}
+.cart-sidebar.open{transform:translateX(0)}
+.cart-sidebar-header{padding:22px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.cart-sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px}
+.close-cart{width:34px;height:34px;background:transparent;border:1px solid rgba(255,255,255,0.15);border-radius:50%;color:var(--white);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+.close-cart:hover{border-color:var(--accent);color:var(--accent)}
+.cart-sidebar-body{flex:1;overflow-y:auto;padding:18px 24px}
+.cart-sidebar-footer{padding:18px 24px;border-top:1px solid var(--border);flex-shrink:0}
+.cs-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cs-img{width:62px;height:74px;object-fit:cover;object-position:top;border-radius:4px;flex-shrink:0}
+.cs-info{flex:1}
+.cs-name{font-size:0.82rem;font-weight:500;margin-bottom:2px}
+.cs-meta{font-size:0.68rem;color:var(--gray);margin-bottom:8px}
+.cs-qty{display:flex;align-items:center;border:1px solid rgba(255,255,255,0.1);border-radius:3px;width:fit-content}
+.csq-btn{width:26px;height:26px;background:transparent;color:var(--white);border:none;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.csq-btn:hover{background:rgba(255,255,255,0.08)}
+.cs-price{font-family:'Cormorant Garamond',serif;font-size:1rem}
+.cs-remove{font-size:0.62rem;color:var(--gray);cursor:pointer;background:none;border:none;padding:0;margin-top:4px;transition:color 0.2s}
+.cs-remove:hover{color:var(--accent)}
+.cs-total-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:0.82rem;color:var(--gray)}
+.cs-total-row.big{font-size:1rem;font-weight:600;color:var(--white);border-top:1px solid var(--border);padding-top:10px;margin-top:6px}
+.cs-total-val{font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.cs-checkout-btn{width:100%;padding:14px;background:var(--accent);color:white;border:none;font-family:'Inter',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s;margin-top:12px}
+.cs-checkout-btn:hover{background:#e05500;transform:translateY(-2px)}
+.cs-empty{text-align:center;padding:60px 20px;color:var(--gray)}
+
+/* MODAL CHECKOUT */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:800;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.checkout-modal{background:var(--bg2);border:1px solid var(--border);width:min(560px,95vw);max-height:90vh;overflow-y:auto;border-radius:8px;position:relative;transform:scale(0.95) translateY(20px);transition:transform 0.3s}
+.modal-overlay.open .checkout-modal{transform:scale(1) translateY(0)}
+.modal-close-btn{position:absolute;top:14px;right:14px;width:30px;height:30px;background:rgba(255,255,255,0.08);border:none;border-radius:50%;color:var(--white);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.modal-steps{display:flex;border-bottom:1px solid var(--border)}
+.mstep{flex:1;padding:14px 8px;text-align:center;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);border-bottom:2px solid transparent;transition:all 0.3s}
+.mstep.active{color:var(--accent);border-bottom-color:var(--accent)}
+.mstep.done{color:var(--green)}
+.mpage{display:none;padding:24px 28px}
+.mpage.active{display:block;animation:fadeUp 0.3s ease}
+
+/* FORMS */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:11px 13px;font-family:'Inter',sans-serif;font-size:0.83rem;outline:none;border-radius:4px;transition:border-color 0.3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.2)}
+.form-group select option{background:var(--bg2)}
+.form-group input.ok{border-color:var(--green)}
+.form-group input.err,.form-group textarea.err{border-color:#ef4444;animation:shake 0.4s}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fsec-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.fs-icon{width:26px;height:26px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+
+/* LIVRAISON */
+.deliv-opts{display:grid;gap:10px;margin-bottom:18px}
+.deliv-opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;cursor:pointer;transition:all 0.3s}
+.deliv-opt:hover{border-color:rgba(255,255,255,0.25)}
+.deliv-opt.sel{border-color:var(--accent);background:rgba(255,107,0,0.07)}
+.deliv-opt input[type=radio]{accent-color:var(--accent)}
+.dopt-info{flex:1}
+.dopt-name{font-size:0.83rem;font-weight:500;margin-bottom:2px}
+.dopt-desc{font-size:0.68rem;color:var(--gray)}
+.dopt-price{font-family:'Cormorant Garamond',serif;font-size:1rem}
+.dopt-price.free{color:var(--green)}
+
+/* BITMOJI */
+.bitmoji-scene{width:100%;height:140px;position:relative;overflow:hidden;background:rgba(255,107,0,0.04);border-radius:8px;margin-bottom:14px;border:1px solid rgba(255,107,0,0.1)}
+.bitmoji{position:absolute;bottom:0;animation:walk 5s linear infinite;display:flex;flex-direction:column;align-items:center}
+@keyframes walk{0%{left:-60px;transform:scaleX(1)}49%{left:calc(100% + 20px);transform:scaleX(1)}50%{left:calc(100% + 20px);transform:scaleX(-1)}99%{left:-60px;transform:scaleX(-1)}100%{left:-60px;transform:scaleX(1)}}
+.bitmoji-face{font-size:3rem;animation:bounce 0.5s ease-in-out infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.bitmoji-legs{display:flex;gap:4px;margin-top:-4px}
+.leg{width:7px;height:16px;background:#333;border-radius:4px;transform-origin:top center}
+.leg.l{animation:legL 0.5s ease-in-out infinite alternate}
+.leg.r{animation:legR 0.5s ease-in-out infinite alternate}
+@keyframes legL{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes legR{from{transform:rotate(25deg)}to{transform:rotate(-25deg)}}
+.bitmoji-bubble{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(255,107,0,0.92);color:white;font-size:0.68rem;font-weight:600;padding:5px 12px;border-radius:20px;white-space:nowrap;animation:bubbleBounce 2s ease-in-out infinite}
+@keyframes bubbleBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+.bitmoji-bubble::after{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(255,107,0,0.92);border-bottom:none}
+.bitmoji-msg{font-size:0.78rem;color:rgba(255,255,255,0.6);text-align:center;margin-bottom:16px;font-style:italic}
+
+/* MODES PAIEMENT */
+.pay-modes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pay-mode{flex:1;min-width:80px;padding:10px 6px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.5);font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;border-radius:4px;text-align:center;font-family:'Inter',sans-serif}
+.pay-mode.on{border-color:var(--accent);color:var(--white);background:rgba(255,107,0,0.1)}
+.pay-mode-body{display:none}.pay-mode-body.show{display:block}
+.momo-info{background:rgba(255,107,0,0.07);border:1px solid rgba(255,107,0,0.2);border-radius:6px;padding:14px;text-align:center;margin-bottom:12px}
+.momo-icon{font-size:2rem;margin-bottom:6px}
+.momo-info p{font-size:0.78rem;color:rgba(255,255,255,0.7);line-height:1.6}
+.orange-info{background:rgba(255,127,0,0.07);border:1px solid rgba(255,127,0,0.2);border-radius:6px;padding:14px;text-align:center;margin-bottom:12px}
+.card-preview{background:linear-gradient(135deg,#1a1a2e,#0f3460);border-radius:12px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.card-preview::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,107,0,0.12)}
+.cp-chip{width:34px;height:24px;background:linear-gradient(135deg,#ffd700,#c9a84c);border-radius:3px;margin-bottom:14px;position:relative;z-index:1}
+.cp-num{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:4px;margin-bottom:12px;color:rgba(255,255,255,0.9);position:relative;z-index:1}
+.cp-foot{display:flex;justify-content:space-between;position:relative;z-index:1}
+.cp-lbl{font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:2px}
+.cp-val{font-size:0.78rem;color:rgba(255,255,255,0.85);font-weight:500}
+
+/* RECAP */
+.recap-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;margin:14px 0}
+.recap-item{display:flex;justify-content:space-between;font-size:0.78rem;padding:4px 0;color:rgba(255,255,255,0.65)}
+.recap-item.total-line{border-top:1px solid var(--border);margin-top:8px;padding-top:10px;font-weight:600;color:var(--white);font-size:0.9rem}
+.recap-price-big{font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.btn-modal-next{width:100%;padding:14px;background:var(--accent);color:white;border:none;font-family:'Inter',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s;margin-top:6px}
+.btn-modal-next:hover{background:#e05500;transform:translateY(-2px)}
+.btn-modal-next:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-modal-back{width:100%;padding:11px;background:transparent;color:var(--gray);border:1px solid rgba(255,255,255,0.1);font-family:'Inter',sans-serif;font-size:0.73rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all 0.3s;margin-top:8px}
+.btn-modal-back:hover{color:var(--white);border-color:rgba(255,255,255,0.3)}
+
+/* CONFIRMATION */
+.confirm-wrap{text-align:center;padding:16px}
+.confetti-rain{font-size:1.5rem;line-height:2.2;letter-spacing:6px;margin-bottom:14px;animation:fadeUp 0.5s ease both}
+.confirm-check{width:70px;height:70px;border-radius:50%;background:rgba(0,200,81,0.15);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.8rem;animation:popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both}
+@keyframes popIn{from{opacity:0;transform:scale(0.2)}to{opacity:1;transform:scale(1)}}
+.confirm-wrap h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;margin-bottom:8px}
+.confirm-wrap h2 span{color:var(--green)}
+.confirm-wrap p{color:rgba(255,255,255,0.58);font-size:0.82rem;line-height:1.7;margin-bottom:20px}
+.order-detail-box{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:left;margin-bottom:18px}
+.od-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.78rem}
+.od-row:last-child{border:none;font-weight:600;color:var(--white)}
+.od-row span:first-child{color:var(--gray)}
+.confirm-bitmoji{font-size:2.5rem;animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+
+/* MODAL AVIS */
+.review-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:850;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.review-modal-bg.open{opacity:1;pointer-events:all}
+.review-modal{background:var(--bg2);border:1px solid var(--border);width:min(460px,92vw);border-radius:8px;padding:28px;transform:scale(0.95);transition:transform 0.3s;max-height:90vh;overflow-y:auto}
+.review-modal-bg.open .review-modal{transform:scale(1)}
+.star-selector{display:flex;gap:6px;margin-bottom:14px}
+.star-btn{font-size:1.8rem;cursor:pointer;transition:transform 0.15s;filter:grayscale(1);opacity:0.4;background:none;border:none}
+.star-btn.lit{filter:none;opacity:1}
+.star-btn:hover{transform:scale(1.2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--white);color:var(--bg);padding:13px 22px;font-size:0.8rem;font-weight:600;border-radius:50px;z-index:9999;opacity:0;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);display:flex;align-items:center;gap:10px;box-shadow:0 8px 40px rgba(0,0,0,0.5);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* FOOTER */
+footer{background:#050505;border-top:1px solid var(--border);padding:50px 40px 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-brand p{font-size:0.78rem;color:var(--gray);line-height:1.7;max-width:240px;margin-top:10px}
+.footer-col h4{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.footer-col a{display:block;font-size:0.76rem;color:var(--gray);text-decoration:none;margin-bottom:9px;cursor:pointer;transition:color 0.2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:0.7rem;color:var(--gray)}
+.footer-pays{display:flex;gap:8px;flex-wrap:wrap}
+.pay-badge{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:4px 12px;border-radius:3px;font-size:0.6rem;color:var(--gray);letter-spacing:1px}
+
+/* ANIMATIONS */
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+@media(max-width:768px){
+  nav{padding:12px 16px}.nav-links{display:none}
+  .hero-title{font-size:clamp(3rem,13vw,5rem)}
+  .hero-stats{gap:20px;flex-wrap:wrap;bottom:20px}
+  .section{padding:44px 20px}
+  .promo-band{margin:0 20px 44px;padding:28px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .cart-sidebar{width:100%}
+  .checkout-modal{width:100%;min-height:100vh;border-radius:0;max-height:100vh}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .reviews-section{padding:44px 20px}
+  .social-section{padding:44px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">BOLIO<span>.</span><sub>Cameroon</sub></a>
+  <ul class="nav-links">
+    <li><a onclick="filterCat('Vetements')">Vêtements</a></li>
+    <li><a onclick="filterCat('Telephonie')">Téléphonie</a></li>
+    <li><a onclick="filterCat('Chaussures')">Chaussures</a></li>
+    <li><a onclick="filterCat('Accessoires')">Accessoires</a></li>
+    <li><a onclick="filterCat('Soldes')" style="color:var(--accent)">🔥 Soldes</a></li>
+    <li><a href="#avis">Avis</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-flag">🇨🇲</span>
+    <div class="icon-btn" onclick="openSearch()">🔍</div>
+    <div class="icon-btn">♡</div>
+    <div class="icon-btn" onclick="openCart()">🛒
+      <div class="cbadge" id="cart-badge">0</div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-hint">Que cherchez-vous ?</div>
+  <div class="search-box">
+    <input class="search-input" id="search-input" placeholder="iPhone, robe wax, Nike..." oninput="doSearch(this.value)"/>
+    <button class="search-close-btn" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="search-tags">
+    <span class="search-tag" onclick="quickSearch('Samsung')">📱 Samsung</span>
+    <span class="search-tag" onclick="quickSearch('iPhone')">📱 iPhone</span>
+    <span class="search-tag" onclick="quickSearch('robe')">👗 Robe</span>
+    <span class="search-tag" onclick="quickSearch('wax')">🎨 Wax</span>
+    <span class="search-tag" onclick="quickSearch('sneakers')">👟 Sneakers</span>
+    <span class="search-tag" onclick="quickSearch('casquette')">🧢 Casquette</span>
+    <span class="search-tag" onclick="quickSearch('montre')">⌚ Montre</span>
+    <span class="search-tag" onclick="quickSearch('polo')">👕 Polo</span>
+    <span class="search-tag" onclick="quickSearch('jean')">👖 Jean</span>
+  </div>
+  <div class="search-results" id="search-results"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-canvas">
+    <div class="geo-bg"></div>
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+    <div class="particles" id="particles"></div>
+    <div class="flag-deco" style="top:15%;left:5%;animation-delay:0s">🇨🇲</div>
+    <div class="flag-deco" style="top:70%;right:8%;animation-delay:4s">🇨🇲</div>
+    <div class="flag-deco" style="top:40%;right:25%;animation-delay:2s">🇨🇲</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="hero-badge-dot"></div>Nouvelle collection · Douala · Yaoundé · Tout le Cameroun</div>
+    <h1 class="hero-title">
+      <span class="line1">BOLIO</span>
+      <span class="line2">STORE</span>
+      <span class="line3">Mode · Tech · Style · Cameroun</span>
+    </h1>
+    <p class="hero-sub">Vêtements, téléphones, chaussures &amp; accessoires — livraison partout au Cameroun</p>
+    <div class="hero-cats">
+      <div class="hero-cat-pill active" onclick="filterCat('Tous')">Tout voir</div>
+      <div class="hero-cat-pill" onclick="filterCat('Vetements')">👕 Vêtements</div>
+      <div class="hero-cat-pill" onclick="filterCat('Telephonie')">📱 Téléphones</div>
+      <div class="hero-cat-pill" onclick="filterCat('Chaussures')">👟 Chaussures</div>
+      <div class="hero-cat-pill" onclick="filterCat('Accessoires')">⌚ Accessoires</div>
+      <div class="hero-cat-pill" onclick="filterCat('Soldes')">🔥 Soldes</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-fire" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOPPER MAINTENANT</button>
+      <button class="btn-ghost" onclick="filterCat('Soldes')">VOIR LES PROMOS →</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num">500+</div><div class="hstat-label">Produits</div></div>
+    <div class="hstat"><div class="hstat-num">10K+</div><div class="hstat-label">Clients</div></div>
+    <div class="hstat"><div class="hstat-num">24h</div><div class="hstat-label">Livraison</div></div>
+    <div class="hstat"><div class="hstat-num">🇨🇲</div><div class="hstat-label">Made for CM</div></div>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-line"></div>Défiler</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>🇨🇲 LIVRAISON DOUALA & YAOUNDÉ SOUS 24H</span><span>★</span>
+    <span>PAIEMENT MTN MOBILE MONEY ACCEPTÉ</span><span>★</span>
+    <span>ORANGE MONEY DISPONIBLE</span><span>★</span>
+    <span>NOUVEAUX SMARTPHONES DISPONIBLES</span><span>★</span>
+    <span>-30% SUR LES VÊTEMENTS CE WEEK-END</span><span>★</span>
+    <span>🇨🇲 LIVRAISON DOUALA & YAOUNDÉ SOUS 24H</span><span>★</span>
+    <span>PAIEMENT MTN MOBILE MONEY ACCEPTÉ</span><span>★</span>
+    <span>ORANGE MONEY DISPONIBLE</span><span>★</span>
+    <span>NOUVEAUX SMARTPHONES DISPONIBLES</span><span>★</span>
+    <span>-30% SUR LES VÊTEMENTS CE WEEK-END</span><span>★</span>
+  </div>
+</div>
+
+<!-- PRODUITS -->
+<div class="section" id="shop">
+  <div class="sec-label">Notre catalogue</div>
+  <div class="sec-title">TOUS NOS PRODUITS</div>
+  <div class="sec-sub">Vêtements · Téléphones · Chaussures · Accessoires · et plus encore</div>
+  <div class="cats-scroll">
+    <button class="cat-chip on" onclick="filterCat('Tous',this)">🛍 Tous</button>
+    <button class="cat-chip" onclick="filterCat('Vetements',this)">👕 Homme</button>
+    <button class="cat-chip" onclick="filterCat('VetemFemme',this)">👗 Femme</button>
+    <button class="cat-chip" onclick="filterCat('VetemEnfant',this)">🧒 Enfant</button>
+    <button class="cat-chip" onclick="filterCat('Telephonie',this)">📱 Téléphones</button>
+    <button class="cat-chip" onclick="filterCat('AccTel',this)">🎧 Accessoires Tél.</button>
+    <button class="cat-chip" onclick="filterCat('Chaussures',this)">👟 Chaussures</button>
+    <button class="cat-chip" onclick="filterCat('Accessoires',this)">⌚ Montres</button>
+    <button class="cat-chip" onclick="filterCat('Casquettes',this)">🧢 Couvre-chefs</button>
+    <button class="cat-chip" onclick="filterCat('Soldes',this)">🔥 Soldes</button>
+  </div>
+  <div class="prod-grid" id="prod-grid"></div>
+</div>
+
+<!-- PROMO -->
+<div class="promo-band">
+  <div>
+    <div style="font-size:2.5rem;margin-bottom:8px">🇨🇲</div>
+    <h2>LIVRAISON OFFERTE À DOUALA & YAOUNDÉ</h2>
+    <p>Commandez avant 14h — recevez le jour même dans les deux grandes villes</p>
+  </div>
+  <button class="btn-fire" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">COMMANDER MAINTENANT</button>
+</div>
+
+<!-- AVIS CLIENTS -->
+<div class="reviews-section" id="avis">
+  <div class="sec-label">Ce que disent nos clients</div>
+  <div class="sec-title">AVIS CLIENTS 🇨🇲</div>
+  <div class="rating-avg">
+    <div class="rating-big">4.8</div>
+    <div class="rating-info">
+      <div class="rating-stars-big">★★★★★</div>
+      <div class="rating-count-txt" id="review-count">127 avis vérifiés</div>
+      <div class="rating-bar-row"><span class="rating-bar-label">5</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:78%"></div></div><span class="rating-bar-count">99</span></div>
+      <div class="rating-bar-row"><span class="rating-bar-label">4</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:15%"></div></div><span class="rating-bar-count">19</span></div>
+      <div class="rating-bar-row"><span class="rating-bar-label">3</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:5%"></div></div><span class="rating-bar-count">6</span></div>
+      <div class="rating-bar-row"><span class="rating-bar-label">2</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div><span class="rating-bar-count">2</span></div>
+      <div class="rating-bar-row"><span class="rating-bar-label">1</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div><span class="rating-bar-count">1</span></div>
+    </div>
+  </div>
+  <div class="reviews-grid" id="reviews-grid"></div>
+  <div class="add-review-wrap">
+    <button class="add-review-btn" onclick="openReviewModal()">✍️ Laisser mon avis</button>
+  </div>
+</div>
+
+<!-- RÉSEAUX SOCIAUX -->
+<div class="social-section">
+  <div class="sec-label" style="text-align:center">Suivez-nous</div>
+  <div class="sec-title" style="text-align:center">@BOLIOSTORE SUR LES RÉSEAUX</div>
+  <p style="color:var(--gray);font-size:0.82rem;margin-top:8px;margin-bottom:0">Taguez-nous avec <strong style="color:var(--accent)">#BolioStore</strong> pour apparaître ici !</p>
+  <div class="insta-grid">
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+    <div class="insta-tile"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=75" alt=""/><div class="insta-tile-overlay">📸</div></div>
+  </div>
+  <div class="social-links">
+    <a class="social-btn" href="https://instagram.com" target="_blank">📸 Instagram @boliostore</a>
+    <a class="social-btn" href="https://facebook.com" target="_blank">📘 Facebook Bolio Store</a>
+    <a class="social-btn" href="https://wa.me/237600000000" target="_blank">📱 WhatsApp Commander</a>
+    <a class="social-btn" href="https://tiktok.com" target="_blank">🎵 TikTok @boliostore</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">BOLIO<span>.</span></div>
+      <p>Votre boutique en ligne camerounaise. Mode, téléphones, chaussures et accessoires livrés partout au Cameroun.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Catégories</h4>
+      <a onclick="filterCat('Vetements')">Vêtements Homme</a>
+      <a onclick="filterCat('VetemFemme')">Vêtements Femme</a>
+      <a onclick="filterCat('VetemEnfant')">Vêtements Enfant</a>
+      <a onclick="filterCat('Telephonie')">Téléphones</a>
+      <a onclick="filterCat('Chaussures')">Chaussures</a>
+    </div>
+    <div class="footer-col">
+      <h4>Infos</h4>
+      <a>À propos de Bolio</a>
+      <a>Livraison</a>
+      <a>Retours &amp; Échanges</a>
+      <a href="#avis">Avis clients</a>
+      <a>Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a>📞 +237 6XX XXX XXX</a>
+      <a>✉️ contact@boliostore.cm</a>
+      <a>📍 Douala, Cameroun</a>
+      <a>📘 Bolio Store</a>
+      <a>📸 @boliostore</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Bolio Store · Douala, Cameroun 🇨🇲</p>
+    <div class="footer-pays">
+      <div class="pay-badge">MTN MOMO</div>
+      <div class="pay-badge">ORANGE MONEY</div>
+      <div class="pay-badge">VISA</div>
+      <div class="pay-badge">MASTERCARD</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-sidebar-header">
+    <div class="cart-sidebar-title">MON PANIER 🛒</div>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-sidebar-body" id="cart-body"></div>
+  <div class="cart-sidebar-footer">
+    <div class="cs-total-row"><span>Sous-total</span><span id="cs-sub">0 FCFA</span></div>
+    <div class="cs-total-row"><span>Livraison</span><span style="color:var(--green)">À calculer</span></div>
+    <div class="cs-total-row big"><span>TOTAL</span><span class="cs-total-val" id="cs-total">0 FCFA</span></div>
+    <button class="cs-checkout-btn" onclick="openCheckout()">COMMANDER & PAYER →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="checkout-modal" id="checkout-modal">
+    <button class="modal-close-btn" onclick="closeCheckout()">✕</button>
+    <div class="modal-steps">
+      <div class="mstep active" id="ms1">1 · Livraison</div>
+      <div class="mstep" id="ms2">2 · Paiement</div>
+      <div class="mstep" id="ms3">3 · Confirmation</div>
+    </div>
+
+    <!-- PAGE 1 : LIVRAISON -->
+    <div class="mpage active" id="mp1">
+      <div class="fsec-title"><div class="fs-icon">👤</div>Vos coordonnées</div>
+      <div class="form-row">
+        <div class="form-group"><label>Prénom</label><input id="m-prenom" placeholder="Jean-Pierre" oninput="vf(this)"/></div>
+        <div class="form-group"><label>Nom</label><input id="m-nom" placeholder="Mbarga" oninput="vf(this)"/></div>
+      </div>
+      <div class="form-group"><label>Téléphone (WhatsApp)</label><input id="m-tel" placeholder="+237 6XX XXX XXX" oninput="vf(this)"/></div>
+      <div class="form-group"><label>Ville</label>
+        <select id="m-ville">
+          <option>Douala</option><option>Yaoundé</option><option>Bafoussam</option>
+          <option>Bamenda</option><option>Garoua</option><option>Maroua</option>
+          <option>Kribi</option><option>Limbe</option><option>Ngaoundéré</option><option>Autre ville</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Quartier / Adresse précise</label><input id="m-adresse" placeholder="Ex: Akwa, rue Joffre, face à la pharmacie" oninput="vf(this)"/></div>
+      <div style="font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin:18px 0 10px">Mode de livraison</div>
+      <div class="deliv-opts">
+        <label class="deliv-opt sel" onclick="selectDeliv(this,0)">
+          <input type="radio" name="deliv" checked/>
+          <div class="dopt-info"><div class="dopt-name">Livraison Douala / Yaoundé</div><div class="dopt-desc">Sous 24h dans les deux grandes villes</div></div>
+          <div class="dopt-price free">Gratuite</div>
+        </label>
+        <label class="deliv-opt" onclick="selectDeliv(this,2000)">
+          <input type="radio" name="deliv"/>
+          <div class="dopt-info"><div class="dopt-name">Intérieur Cameroun</div><div class="dopt-desc">3–5 jours ouvrés selon la ville</div></div>
+          <div class="dopt-price">2 000 FCFA</div>
+        </label>
+        <label class="deliv-opt" onclick="selectDeliv(this,0)">
+          <input type="radio" name="deliv"/>
+          <div class="dopt-info"><div class="dopt-name">Retrait en boutique — Douala</div><div class="dopt-desc">Akwa, Bonanjo ou Bonapriso</div></div>
+          <div class="dopt-price free">Gratuit</div>
+        </label>
+      </div>
+      <div class="recap-box">
+        <div style="font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:8px">Votre commande</div>
+        <div id="m-recap-items"></div>
+        <div class="recap-item total-line"><span>TOTAL À PAYER</span><span class="recap-price-big" id="m-total-1">0 FCFA</span></div>
+      </div>
+      <button class="btn-modal-next" onclick="goMstep(2)">CONTINUER VERS LE PAIEMENT →</button>
+    </div>
+
+    <!-- PAGE 2 : PAIEMENT -->
+    <div class="mpage" id="mp2">
+      <div class="bitmoji-scene">
+        <div class="bitmoji-bubble" id="bitmoji-bubble">Choisissez votre mode de paiement 😊</div>
+        <div class="bitmoji" id="bitmoji-el">
+          <div class="bitmoji-face">🧑🏿</div>
+          <div class="bitmoji-legs"><div class="leg l"></div><div class="leg r"></div></div>
+        </div>
+      </div>
+      <div class="bitmoji-msg" id="bitmoji-msg">"Je suis là pour t'accompagner jusqu'à la fin de ta commande !"</div>
+
+      <div style="font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:10px">Mode de paiement</div>
+      <div class="pay-modes">
+        <button class="pay-mode on" onclick="setPayMode(this,'mtn')">📱 MTN MoMo</button>
+        <button class="pay-mode" onclick="setPayMode(this,'orange')">🟠 Orange Money</button>
+        <button class="pay-mode" onclick="setPayMode(this,'card')">💳 Carte</button>
+      </div>
+
+      <div class="pay-mode-body show" id="pm-mtn">
+        <div class="momo-info">
+          <div class="momo-icon">📱</div>
+          <p>Envoyez le paiement au numéro MTN MoMo :<br><strong>+237 677 XXX XXX</strong><br>Nom : <strong>BOLIO STORE SARL</strong><br><br>Puis entrez votre numéro et le code reçu par SMS :</p>
+        </div>
+        <div class="form-group"><label>Votre numéro MTN MoMo</label><input id="p-mtn" placeholder="67X XXX XXX" oninput="vf(this)"/></div>
+        <div class="form-group"><label>Code de transaction SMS</label><input id="p-mtn-code" placeholder="Ex: TXN1234567890" oninput="vf(this)"/></div>
+      </div>
+
+      <div class="pay-mode-body" id="pm-orange">
+        <div class="orange-info">
+          <div class="momo-icon">🟠</div>
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.7);line-height:1.6">Envoyez le paiement au numéro Orange Money :<br><strong style="color:#FF7F00">+237 699 XXX XXX</strong><br>Nom : <strong style="color:#FF7F00">BOLIO STORE</strong></p>
+        </div>
+        <div class="form-group"><label>Votre numéro Orange Money</label><input id="p-orange" placeholder="69X XXX XXX" oninput="vf(this)"/></div>
+        <div class="form-group"><label>Code de transaction</label><input id="p-orange-code" placeholder="Ex: CM2026XXXXX" oninput="vf(this)"/></div>
+      </div>
+
+      <div class="pay-mode-body" id="pm-card">
+        <div class="card-preview">
+          <div class="cp-chip"></div>
+          <div class="cp-num" id="cp-num-disp">•••• •••• •••• ••••</div>
+          <div class="cp-foot">
+            <div><div class="cp-lbl">Titulaire</div><div class="cp-val" id="cp-name-disp">VOTRE NOM</div></div>
+            <div><div class="cp-lbl">Expire</div><div class="cp-val" id="cp-exp-disp">MM/AA</div></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Numéro de carte</label><input type="text" id="p-card-num" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"/></div>
+        <div class="form-group"><label>Titulaire</label><input type="text" id="p-card-name" placeholder="NOM PRÉNOM" oninput="document.getElementById('cp-name-disp').textContent=this.value||'VOTRE NOM'"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiration</label><input type="text" id="p-card-exp" placeholder="MM/AA" maxlength="5" oninput="fmtExp(this)"/></div>
+          <div class="form-group"><label>CVV</label><input type="text" id="p-card-cvv" placeholder="•••" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')"/></div>
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-item total-line"><span>MONTANT À PAYER</span><span class="recap-price-big" id="m-total-2">0 FCFA</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;background:rgba(0,200,81,0.06);border:1px solid rgba(0,200,81,0.15);border-radius:6px;padding:12px 14px;margin-bottom:14px;font-size:0.75rem;color:rgba(255,255,255,0.6)">
+        🔒 Paiement sécurisé — Votre commande ne sera confirmée qu'après vérification du paiement
+      </div>
+      <button class="btn-modal-next" id="pay-now-btn" onclick="processPayment()">🔒 CONFIRMER ET PAYER</button>
+      <button class="btn-modal-back" onclick="goMstep(1)">← Modifier la livraison</button>
+    </div>
+
+    <!-- PAGE 3 : CONFIRMATION -->
+    <div class="mpage" id="mp3">
+      <div class="confirm-wrap">
+        <div class="confetti-rain">🎊🎉🎊🎉🎊</div>
+        <div class="confirm-check">✓</div>
+        <div class="confirm-bitmoji">🎉🧑🏿🎉</div>
+        <h2>COMMANDE <span>CONFIRMÉE !</span></h2>
+        <p>Félicitations ! Votre commande a bien été reçue et votre paiement vérifié.<br>Nous vous contacterons sur WhatsApp sous 30 minutes.</p>
+        <div class="order-detail-box">
+          <div style="font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Récapitulatif</div>
+          <div class="od-row"><span>N° commande</span><span>#BL-<span id="conf-num"></span></span></div>
+          <div class="od-row"><span>Date</span><span id="conf-date"></span></div>
+          <div class="od-row"><span>Livraison à</span><span id="conf-ville"></span></div>
+          <div class="od-row"><span>Contact WhatsApp</span><span id="conf-tel"></span></div>
+          <div class="od-row"><span>TOTAL PAYÉ</span><span id="conf-total"></span></div>
+        </div>
+        <button class="btn-modal-next" onclick="closeCheckout();resetOrder()" style="background:var(--green)">✓ SUPER MERCI ! CONTINUER</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AVIS -->
+<div class="review-modal-bg" id="review-modal-bg" onclick="if(event.target===this)closeReviewModal()">
+  <div class="review-modal">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:18px">✍️ VOTRE AVIS</div>
+    <div class="form-row">
+      <div class="form-group"><label>Votre nom</label><input id="rv-name" placeholder="Jean-Pierre M." oninput="vf(this)"/></div>
+      <div class="form-group"><label>Ville</label>
+        <select id="rv-ville">
+          <option>Douala</option><option>Yaoundé</option><option>Bafoussam</option>
+          <option>Bamenda</option><option>Garoua</option><option>Autre</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Produit acheté</label><input id="rv-product" placeholder="Ex: Samsung Galaxy A55" oninput="vf(this)"/></div>
+    <div class="form-group">
+      <label>Note</label>
+      <div class="star-selector" id="star-selector">
+        <button class="star-btn lit" onclick="setStars(1)">★</button>
+        <button class="star-btn lit" onclick="setStars(2)">★</button>
+        <button class="star-btn lit" onclick="setStars(3)">★</button>
+        <button class="star-btn lit" onclick="setStars(4)">★</button>
+        <button class="star-btn lit" onclick="setStars(5)">★</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Votre avis</label>
+      <textarea id="rv-text" rows="4" placeholder="Partagez votre expérience avec Bolio Store..." style="resize:vertical"></textarea>
+    </div>
+    <button class="btn-modal-next" onclick="submitReview()">PUBLIER MON AVIS 🚀</button>
+    <button class="btn-modal-back" onclick="closeReviewModal()">Annuler</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg">OK</span></div>
+
+<script>
+const products=[
+  {id:1,name:"T-Shirt Premium Coton",cat:"Vetements",sous:"T-Shirt Homme",price:8500,old:12000,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80",badge:"n",sale:false},
+  {id:2,name:"Chemise Wax Africaine",cat:"Vetements",sous:"Chemise Homme",price:18500,old:25000,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80",badge:"n",sale:false},
+  {id:3,name:"Polo Classic Brodé",cat:"Vetements",sous:"Polo Homme",price:12000,old:16000,img:"https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=400&q=80",badge:null,sale:false},
+  {id:4,name:"Jean Slim Stretch",cat:"Vetements",sous:"Jean Homme",price:16500,old:22000,img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80",badge:null,sale:false},
+  {id:5,name:"Bermuda Cargo Kaki",cat:"Vetements",sous:"Short Homme",price:9500,old:null,img:"https://images.unsplash.com/photo-1591195853828-11db59a44f43?w=400&q=80",badge:"n",sale:false},
+  {id:6,name:"Costume 2 Pièces Slim",cat:"Vetements",sous:"Costume Homme",price:65000,old:90000,img:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",badge:"h",sale:false},
+  {id:7,name:"Hoodie Oversize Logo",cat:"Vetements",sous:"Sweat Homme",price:14000,old:19000,img:"https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=400&q=80",badge:"s",sale:true},
+  {id:8,name:"Robe Longue Wax Imprimé",cat:"VetemFemme",sous:"Robe Femme",price:22000,old:32000,img:"https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80",badge:"n",sale:false},
+  {id:9,name:"Ensemble Tailleur Élégant",cat:"VetemFemme",sous:"Ensemble Femme",price:35000,old:48000,img:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&q=80",badge:null,sale:false},
+  {id:10,name:"Blouse Légère Fleurie",cat:"VetemFemme",sous:"Blouse Femme",price:9500,old:13000,img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80",badge:"s",sale:true},
+  {id:11,name:"Jeans Taille Haute",cat:"VetemFemme",sous:"Jean Femme",price:14000,old:null,img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80",badge:"n",sale:false},
+  {id:12,name:"T-Shirt Imprimé Femme",cat:"VetemFemme",sous:"T-Shirt Femme",price:6500,old:9000,img:"https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?w=400&q=80",badge:"s",sale:true},
+  {id:13,name:"Ensemble Complet Enfant",cat:"VetemEnfant",sous:"Ensemble Enfant",price:12000,old:16000,img:"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=400&q=80",badge:"n",sale:false},
+  {id:14,name:"Robe Petite Fille Colorée",cat:"VetemEnfant",sous:"Robe Fille",price:8500,old:12000,img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&q=80",badge:"s",sale:true},
+  {id:15,name:"Survêtement Garçon",cat:"VetemEnfant",sous:"Sport Garçon",price:10000,old:null,img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400&q=80",badge:null,sale:false},
+  {id:16,name:"Samsung Galaxy A55 5G",cat:"Telephonie",sous:"Smartphone Android",price:245000,old:280000,img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80",badge:"n",sale:false},
+  {id:17,name:"iPhone 14 — 128 Go",cat:"Telephonie",sous:"iPhone Apple",price:420000,old:500000,img:"https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?w=400&q=80",badge:"h",sale:false},
+  {id:18,name:"Tecno Spark 20 Pro",cat:"Telephonie",sous:"Smartphone",price:95000,old:115000,img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=80",badge:"s",sale:true},
+  {id:19,name:"Xiaomi Redmi Note 13",cat:"Telephonie",sous:"Smartphone Android",price:135000,old:160000,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80",badge:"s",sale:true},
+  {id:20,name:"Itel A70",cat:"Telephonie",sous:"Smartphone entrée de gamme",price:48000,old:58000,img:"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&q=80",badge:null,sale:false},
+  {id:21,name:"Écouteurs Sans Fil Pro",cat:"AccTel",sous:"Écouteurs Bluetooth",price:18000,old:25000,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80",badge:"s",sale:true},
+  {id:22,name:"Chargeur Rapide 65W",cat:"AccTel",sous:"Chargeur USB-C",price:8500,old:null,img:"https://images.unsplash.com/photo-1625895197185-efcec01cffe0?w=400&q=80",badge:"n",sale:false},
+  {id:23,name:"Coque Protection Armour",cat:"AccTel",sous:"Coque Téléphone",price:4500,old:7000,img:"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&q=80",badge:"s",sale:true},
+  {id:24,name:"Powerbank 20 000 mAh",cat:"AccTel",sous:"Batterie externe",price:22000,old:30000,img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80",badge:null,sale:false},
+  {id:25,name:"Sneakers Nike Air Force",cat:"Chaussures",sous:"Basket Homme/Femme",price:35000,old:48000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",badge:"s",sale:true},
+  {id:26,name:"Mocassins Cuir Homme",cat:"Chaussures",sous:"Chaussure de ville",price:28000,old:null,img:"https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400&q=80",badge:"n",sale:false},
+  {id:27,name:"Sandales Confort Femme",cat:"Chaussures",sous:"Sandale Femme",price:12000,old:16000,img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&q=80",badge:"s",sale:true},
+  {id:28,name:"Basket Enfant Colorée",cat:"Chaussures",sous:"Chaussure Enfant",price:10000,old:14000,img:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&q=80",badge:"n",sale:false},
+  {id:29,name:"Smart Watch Connect Pro",cat:"Accessoires",sous:"Montre connectée",price:35000,old:50000,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",badge:"s",sale:true},
+  {id:30,name:"Ceinture Cuir Premium",cat:"Accessoires",sous:"Ceinture Homme",price:8500,old:null,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80",badge:"n",sale:false},
+  {id:31,name:"Lunettes Soleil Aviateur",cat:"Accessoires",sous:"Lunettes de soleil",price:12000,old:18000,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&q=80",badge:"s",sale:true},
+  {id:32,name:"Casquette SnapBack Logo",cat:"Casquettes",sous:"Casquette",price:6500,old:9000,img:"https://images.unsplash.com/photo-1521369909029-2afed882baee?w=400&q=80",badge:"n",sale:false},
+  {id:33,name:"Bob Coton Blanc",cat:"Casquettes",sous:"Bob / Bucket Hat",price:5500,old:null,img:"https://images.unsplash.com/photo-1514327605112-b887c0e61c0a?w=400&q=80",badge:null,sale:false},
+  {id:34,name:"Chapeau Fédora Élégant",cat:"Casquettes",sous:"Chapeau Homme/Femme",price:14000,old:19000,img:"https://images.unsplash.com/photo-1572635148818-ef6fd45eb394?w=400&q=80",badge:"h",sale:false},
+];
+
+let cart=[],wishedIds=new Set(),shippingCost=0,selectedStars=5;
+
+function fmt(n){return n.toLocaleString('fr-FR')+' FCFA'}
+
+function renderProducts(list){
+  const g=document.getElementById('prod-grid');
+  if(!list.length){g.innerHTML='<p style="color:var(--gray);grid-column:1/-1;text-align:center;padding:60px 20px;font-size:0.9rem">Aucun produit trouvé dans cette catégorie.</p>';return;}
+  g.innerHTML=list.map((p,i)=>`
+    <div class="prod-card" style="animation:fadeUp ${Math.min(0.06*i+0.05,0.5)}s ease both">
+      <div class="prod-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+        ${p.badge==='n'?'<span class="prod-badge badge-n">NOUVEAU</span>':''}
+        ${p.badge==='s'?'<span class="prod-badge badge-s">PROMO</span>':''}
+        ${p.badge==='h'?'<span class="prod-badge badge-h">★ TOP</span>':''}
+        <div class="prod-wish ${wishedIds.has(p.id)?'loved':''}" onclick="toggleWish(${p.id},this)">♡</div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat-tag">${p.sous}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-brand">Bolio Store · Cameroun 🇨🇲</div>
+        <div class="prod-foot">
+          <div><span class="prod-price">${fmt(p.price)}</span>${p.old?`<span class="prod-old">${fmt(p.old)}</span>`:''}</div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+ Panier</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleWish(id,el){
+  if(wishedIds.has(id)){wishedIds.delete(id);el.classList.remove('loved');el.textContent='♡'}
+  else{wishedIds.add(id);el.classList.add('loved');el.textContent='♥';showToast('❤️ Ajouté aux favoris !')}
+}
+
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('.hero-cat-pill').forEach(c=>c.classList.remove('active'));
+  if(btn)btn.classList.add('on');
+  let list=products;
+  if(cat==='Soldes')list=products.filter(p=>p.sale);
+  else if(cat!=='Tous')list=products.filter(p=>p.cat===cat);
+  renderProducts(list);
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+/* PANIER */
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCartBadge();renderCartSidebar();
+  showToast('✓ '+p.name+' ajouté !');openCart();
+}
+
+function updateCartBadge(){
+  document.getElementById('cart-badge').textContent=cart.reduce((a,i)=>a+i.qty,0);
+}
+
+function renderCartSidebar(){
+  const body=document.getElementById('cart-body');
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  document.getElementById('cs-sub').textContent=fmt(sub);
+  document.getElementById('cs-total').textContent=fmt(sub);
+  if(!cart.length){
+    body.innerHTML='<div class="cs-empty"><div style="font-size:3rem;opacity:0.3;margin-bottom:12px">🛒</div><div style="font-size:0.85rem">Votre panier est vide</div></div>';
+    return;
+  }
+  body.innerHTML=cart.map((item,i)=>`
+    <div class="cs-item">
+      <img class="cs-img" src="${item.img}" alt="${item.name}"/>
+      <div class="cs-info">
+        <div class="cs-name">${item.name}</div>
+        <div class="cs-meta">${item.sous}</div>
+        <div class="cs-qty">
+          <button class="csq-btn" onclick="chQty(${i},-1)">−</button>
+          <span style="padding:0 8px;font-size:0.8rem">${item.qty}</span>
+          <button class="csq-btn" onclick="chQty(${i},1)">+</button>
+        </div>
+        <button class="cs-remove" onclick="removeCart(${i})">✕ Retirer</button>
+      </div>
+      <div class="cs-price">${fmt(item.price*item.qty)}</div>
+    </div>`).join('');
+}
+
+function chQty(i,d){cart[i].qty=Math.max(1,cart[i].qty+d);updateCartBadge();renderCartSidebar();}
+function removeCart(i){cart.splice(i,1);updateCartBadge();renderCartSidebar();showToast('Article retiré');}
+function openCart(){document.getElementById('cart-overlay').classList.add('open');document.getElementById('cart-sidebar').classList.add('open');renderCartSidebar();}
+function closeCart(){document.getElementById('cart-overlay').classList.remove('open');document.getElementById('cart-sidebar').classList.remove('open');}
+
+/* CHECKOUT */
+function openCheckout(){
+  if(!cart.length){showToast('⚠️ Votre panier est vide !');return;}
+  closeCart();renderModalRecap();
+  document.getElementById('modal-overlay').classList.add('open');
+  goMstep(1);
+}
+function closeCheckout(){document.getElementById('modal-overlay').classList.remove('open');}
+
+function renderModalRecap(){
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0)+shippingCost;
+  document.getElementById('m-recap-items').innerHTML=cart.map(i=>`
+    <div class="recap-item"><span>${i.name} ×${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('');
+  document.getElementById('m-total-1').textContent=fmt(sub);
+  document.getElementById('m-total-2').textContent=fmt(sub);
+}
+
+function selectDeliv(el,cost){
+  document.querySelectorAll('.deliv-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');shippingCost=cost;renderModalRecap();
+}
+
+function goMstep(n){
+  if(n===2){
+    const req=['m-prenom','m-nom','m-tel','m-adresse'];
+    let ok=true;
+    req.forEach(id=>{const el=document.getElementById(id);if(!el.value.trim()){el.classList.add('err');setTimeout(()=>el.classList.remove('err'),600);ok=false;}else el.classList.add('ok');});
+    if(!ok){showToast('⚠️ Remplissez tous les champs');return;}
+  }
+  if(n===3){
+    const sub=cart.reduce((a,i)=>a+i.price*i.qty,0)+shippingCost;
+    document.getElementById('conf-num').textContent=Math.floor(Math.random()*900000+100000);
+    document.getElementById('conf-date').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+    document.getElementById('conf-ville').textContent=document.getElementById('m-ville').value;
+    document.getElementById('conf-tel').textContent=document.getElementById('m-tel').value;
+    document.getElementById('conf-total').textContent=fmt(sub);
+  }
+  document.querySelectorAll('.mpage').forEach((p,i)=>p.classList.toggle('active',i===n-1));
+  document.querySelectorAll('.mstep').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i===n-1)s.classList.add('active');
+    else if(i<n-1)s.classList.add('done');
+  });
+  document.getElementById('checkout-modal').scrollTop=0;
+}
+
+const bitmojiBubbles={
+  mtn:["Super choix ! MTN MoMo c'est rapide 👍","Entrez votre numéro MoMo 📱","Code SMS reçu ? Parfait ! 🚀"],
+  orange:["Orange Money, excellent ! 🟠","Entrez votre numéro Orange 📱","Encore un effort, presque fini !"],
+  card:["Carte bancaire, top ! 💳","Entrez les détails de votre carte","C'est sécurisé à 100% 🔒"]
+};
+
+function setPayMode(btn,mode){
+  document.querySelectorAll('.pay-mode').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  document.querySelectorAll('.pay-mode-body').forEach(b=>b.classList.remove('show'));
+  document.getElementById('pm-'+mode).classList.add('show');
+  const msgs=bitmojiBubbles[mode];
+  document.getElementById('bitmoji-bubble').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+function processPayment(){
+  const btn=document.getElementById('pay-now-btn');
+  btn.disabled=true;btn.textContent='⏳ Vérification du paiement...';
+  document.getElementById('bitmoji-bubble').textContent='Je vérifie ton paiement ! Un instant... 🔍';
+  setTimeout(()=>goMstep(3),2500);
+}
+
+function resetOrder(){
+  cart=[];shippingCost=0;updateCartBadge();renderCartSidebar();
+  const btn=document.getElementById('pay-now-btn');
+  btn.disabled=false;btn.textContent='🔒 CONFIRMER ET PAYER';
+  ['m-prenom','m-nom','m-tel','m-adresse'].forEach(id=>{
+    const el=document.getElementById(id);if(el){el.value='';el.classList.remove('ok','err');}
+  });
+}
+
+function fmtCard(el){
+  let v=el.value.replace(/\D/g,'').substring(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+  const d=v.padEnd(16,'•');
+  document.getElementById('cp-num-disp').textContent=d.substring(0,4)+' '+d.substring(4,8)+' '+d.substring(8,12)+' '+d.substring(12,16);
+}
+function fmtExp(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,4);
+  el.value=v;document.getElementById('cp-exp-disp').textContent=el.value||'MM/AA';
+}
+function vf(el){if(el.value.trim())el.classList.add('ok');else el.classList.remove('ok');}
+
+/* RECHERCHE */
+function openSearch(){
+  document.getElementById('search-overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('search-input').focus(),200);
+  doSearch('');
+}
+function closeSearch(){
+  document.getElementById('search-overlay').classList.remove('open');
+  document.getElementById('search-input').value='';
+}
+function quickSearch(q){document.getElementById('search-input').value=q;doSearch(q);}
+function doSearch(q){
+  const grid=document.getElementById('search-results');
+  const term=q.toLowerCase().trim();
+  if(!term){
+    grid.innerHTML='<div class="search-empty">Tapez pour rechercher parmi nos '+products.length+' produits...</div>';
+    return;
+  }
+  const results=products.filter(p=>p.name.toLowerCase().includes(term)||p.sous.toLowerCase().includes(term)||p.cat.toLowerCase().includes(term));
+  if(!results.length){
+    grid.innerHTML='<div class="search-empty">Aucun résultat pour "'+q+'".<br><span style="font-size:0.75rem">Essayez : iPhone, robe, polo, Nike...</span></div>';
+    return;
+  }
+  grid.innerHTML=results.map(p=>`
+    <div class="src-card" onclick="closeSearch();addToCart(${p.id})">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      <div class="src-body"><div class="src-name">${p.name}</div><div class="src-price">${fmt(p.price)}</div></div>
+    </div>`).join('');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeReviewModal();}});
+
+/* AVIS */
+let reviews=[
+  {name:"Armelle Ngo",city:"Douala",product:"Robe Longue Wax Imprimé",stars:5,text:"Qualité impeccable ! La robe est exactement comme sur la photo. Livraison rapide à Akwa. Je suis très satisfaite !",date:"Il y a 2 jours",avatar:"👩🏿",color:"#FF6B00"},
+  {name:"Patrick Mbarga",city:"Yaoundé",product:"Samsung Galaxy A55 5G",stars:5,text:"Téléphone original, emballage intact. Livré en moins de 24h à Bastos. Je recommande Bolio Store à 100% !",date:"Il y a 5 jours",avatar:"👨🏿",color:"#9B59B6"},
+  {name:"Christelle E.",city:"Bafoussam",product:"Sneakers Nike Air Force",stars:5,text:"Les chaussures sont vraiment belles et de bonne qualité. Pointure conforme. Mon mari adore !",date:"Il y a 1 semaine",avatar:"👩🏽",color:"#00C851"},
+  {name:"Junior Tchouanté",city:"Douala",product:"Hoodie Oversize Logo",stars:4,text:"Le hoodie est top, tissu épais et chaud. Petite attente pour la livraison mais ça valait le coup.",date:"Il y a 10 jours",avatar:"👦🏿",color:"#3498DB"},
+  {name:"Marie-Claire F.",city:"Kribi",product:"Smart Watch Connect Pro",stars:5,text:"Montre magnifique ! Fonctionne parfaitement avec mon Android. Bolio Store c'est sérieux, bravo !",date:"Il y a 2 semaines",avatar:"👩🏾",color:"#E74C3C"},
+  {name:"Hervé Ndongo",city:"Yaoundé",product:"Jean Slim Stretch",stars:5,text:"Jean de très bonne qualité, coupe parfaite. Paiement MTN MoMo simple et rapide. Je reviendrai !",date:"Il y a 3 semaines",avatar:"👨🏾",color:"#F39C12"},
+];
+
+function renderReviews(){
+  document.getElementById('reviews-grid').innerHTML=reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar" style="background:${r.color}22">${r.avatar}</div>
+        <div><div class="review-author">${r.name}</div><div class="review-location">📍 ${r.city}, Cameroun</div></div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <div class="review-product">🛍 ${r.product}</div>
+      <div class="review-date">${r.date}</div>
+    </div>`).join('');
+  document.getElementById('review-count').textContent=(127+Math.max(0,reviews.length-6))+' avis vérifiés';
+}
+
+function setStars(n){
+  selectedStars=n;
+  document.querySelectorAll('.star-btn').forEach((s,i)=>s.classList.toggle('lit',i<n));
+}
+
+function openReviewModal(){document.getElementById('review-modal-bg').classList.add('open');}
+function closeReviewModal(){document.getElementById('review-modal-bg').classList.remove('open');}
+
+function submitReview(){
+  const name=document.getElementById('rv-name').value.trim();
+  const city=document.getElementById('rv-ville').value;
+  const product=document.getElementById('rv-product').value.trim();
+  const text=document.getElementById('rv-text').value.trim();
+  if(!name||!product||!text){showToast('⚠️ Remplissez tous les champs');return;}
+  const colors=['#FF6B00','#9B59B6','#00C851','#3498DB','#E74C3C','#F39C12'];
+  const avatars=['👨🏿','👩🏿','👦🏿','👧🏿','👨🏾','👩🏾'];
+  reviews.unshift({name,city,product,stars:selectedStars,text,date:"À l'instant",avatar:avatars[Math.floor(Math.random()*avatars.length)],color:colors[Math.floor(Math.random()*colors.length)]});
+  renderReviews();closeReviewModal();
+  showToast('🎉 Merci pour votre avis '+name+' !');
+  document.getElementById('rv-name').value='';document.getElementById('rv-product').value='';document.getElementById('rv-text').value='';
+  selectedStars=5;setStars(5);
+  setTimeout(()=>document.getElementById('avis').scrollIntoView({behavior:'smooth'}),500);
+}
+
+/* TOAST */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* PARTICULES */
+function createParticles(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.bottom='0';
+    p.style.animationDelay=Math.random()*6+'s';
+    p.style.animationDuration=(4+Math.random()*4)+'s';
+    p.style.width=p.style.height=(2+Math.random()*4)+'px';
+    c.appendChild(p);
+  }
+}
+
+renderProducts(products);
+renderReviews();
+createParticles();
+</script>
+</body>
+</html>
